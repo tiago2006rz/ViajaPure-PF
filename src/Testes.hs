@@ -49,3 +49,14 @@ testeTotalPassageirosT1 = totalPassageirosTransporte t1
 
 testeMediaFeedbackR1 :: Double
 testeMediaFeedbackR1 = mediaFeedbackRota r1
+
+-- Função para demonstrar todos os testes de uma só vez na apresentação
+correrTestes :: IO ()
+correrTestes = do
+    putStrLn "=== DEMONSTRACAO VIAJAPURE (FASE 1) ==="
+    putStrLn ("1. Rota passa por Porto? " ++ show testePassaPorPorto)
+    putStrLn ("2. Pesquisa Vila Real -> Porto: " ++ show testePesquisaVilaRealPorto)
+    putStrLn ("3. Filtrar Comboios: " ++ show testeFiltrarComboios)
+    putStrLn ("4. Rotas ate 15 EUR: " ++ show testeRotasBaratas)
+    putStrLn ("5. Total passageiros T1: " ++ show testeTotalPassageirosT1)
+    putStrLn ("6. Media feedback R1: " ++ show testeMediaFeedbackR1) 

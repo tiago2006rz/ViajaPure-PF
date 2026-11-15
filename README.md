@@ -17,4 +17,4 @@ Projeto semestral da unidade curricular de **Programação Funcional** (Licencia
 2. Iniciar o interpretador GHCi carregando os módulos:
    ```bash
    ghci -isrc src/Testes.hs
-   ``` 
+   ```  
