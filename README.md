@@ -2,6 +2,9 @@
 
 Projeto semestral da unidade curricular de **Programação Funcional** (Licenciatura em Engenharia Informática — UTAD).
 
+## Sobre o Projeto
+O **ViajaPure** é uma aplicação desenvolvida em Haskell para a gestão e planeamento de viagens em transportes públicos (autocarros e comboios). O sistema permite modelar rotas, passageiros e avaliações (*feedbacks*), oferecendo operações funcionais puras para pesquisar ligações entre cidades, filtrar transportes e tarifas, contabilizar passageiros e calcular médias de satisfação.
+
 ## Equipa
 * Sofia Gomes — `al2024157343`
 * Tiago Rodrigues — `al2024157357`
