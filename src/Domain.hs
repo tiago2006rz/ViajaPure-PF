@@ -136,3 +136,53 @@ rotaMaisBarata origem destino sistema =
       | preco x < preco atual = escolherMaisBarata x xs
       | otherwise             = escolherMaisBarata atual xs
       
+
+-- =========================================================================
+-- FASE 2 - PARTE 2: Atualizações Puras e Validações com Either
+-- =========================================================================
+
+-- Função auxiliar interna: aplica uma transformação a uma rota específica pelo seu ID
+atualizarRotaNoSistema :: Int -> (Rota -> Either String Rota) -> SistemaTransportes -> Either String SistemaTransportes
+atualizarRotaNoSistema alvoId transformar sistema =
+  case procurarRotaPorId alvoId sistema of
+    Nothing -> Left ("Erro: Rota com ID " ++ show alvoId ++ " nao encontrada.")
+    Just _  -> mapM atualizarTransporte sistema
+  where
+    atualizarTransporte t = do
+      novasRotas <- mapM atualizarRota (rotas t)
+      return t { rotas = novasRotas }
+
+    atualizarRota r
+      | idRota r == alvoId = transformar r
+      | otherwise          = Right r
+
+-- 11. Registar um passageiro numa rota (valida ID duplicado, email duplicado e existência da rota)
+adicionarPassageiroRota :: Int -> Passageiro -> SistemaTransportes -> Either String SistemaTransportes
+adicionarPassageiroRota alvoId novoPass sistema
+  | null (nome novoPass)  = Left "Erro: O nome do passageiro nao pode estar vazio."
+  | null (email novoPass) = Left "Erro: O email do passageiro nao pode estar vazio."
+  | otherwise             = atualizarRotaNoSistema alvoId validarEAdicionar sistema
+  where
+    validarEAdicionar r
+      | any ((== idPassageiro novoPass) . idPassageiro) (passageiros r) =
+          Left ("Erro: Ja existe um passageiro com ID " ++ show (idPassageiro novoPass) ++ " nesta rota.")
+      | any ((== email novoPass) . email) (passageiros r) =
+          Left ("Erro: O email " ++ email novoPass ++ " ja esta registado nesta rota.")
+      | otherwise =
+          Right r { passageiros = passageiros r ++ [novoPass] }
+
+-- 12. Adicionar feedback a uma rota (valida nota entre 1 e 5 e autor não vazio)
+adicionarFeedbackRota :: Int -> Feedback -> SistemaTransportes -> Either String SistemaTransportes
+adicionarFeedbackRota alvoId novoFb sistema
+  | nota novoFb < 1 || nota novoFb > 5 = Left "Erro: A nota do feedback deve estar entre 1 e 5."
+  | null (autorFeedback novoFb)        = Left "Erro: O autor do feedback nao pode estar vazio."
+  | otherwise                          = atualizarRotaNoSistema alvoId inserirFb sistema
+  where
+    inserirFb r = Right r { feedbacks = feedbacks r ++ [novoFb] }
+
+-- 13. Atualizar o preço de uma rota (valida que o novo preço é estritamente positivo)
+atualizarPrecoRota :: Int -> Double -> SistemaTransportes -> Either String SistemaTransportes
+atualizarPrecoRota alvoId novoPreco sistema
+  | novoPreco <= 0 = Left "Erro: O preco da rota deve ser superior a zero."
+  | otherwise      = atualizarRotaNoSistema alvoId (\r -> Right r { preco = novoPreco }) sistema
+  
