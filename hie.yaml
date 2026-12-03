@@ -1,0 +1,7 @@
+cradle:
+  direct:
+    arguments:
+      - "src/Domain.hs"
+      - "src/Model.hs"
+      - "src/Testes.hs"
+      - "-isrc"  
