@@ -31,7 +31,9 @@ t2 = Transporte 2 "Alfa Pendular" Comboio [r2]
 sistemaTeste :: SistemaTransportes
 sistemaTeste = [t1, t2]
 
--- Exemplos de chamadas para validar todas as funções do Domain.hs
+-- =========================================================================
+-- TESTES FASE 1
+-- =========================================================================
 testePassaPorPorto :: Bool
 testePassaPorPorto = rotaPassaPor "Porto" r1
 
@@ -50,13 +52,37 @@ testeTotalPassageirosT1 = totalPassageirosTransporte t1
 testeMediaFeedbackR1 :: Double
 testeMediaFeedbackR1 = mediaFeedbackRota r1
 
--- Função para demonstrar todos os testes de uma só vez na apresentação
+-- =========================================================================
+-- TESTES FASE 2 -- =========================================================================
+testeRotaMaisBarata :: Maybe Rota
+testeRotaMaisBarata = rotaMaisBarata "Vila Real" "Porto" sistemaTeste
+
+testeAdicionarPassageiroOk :: Either String SistemaTransportes
+testeAdicionarPassageiroOk = adicionarPassageiroRota 101 (Passageiro 5 "Joao Costa" "joao@utad.pt") sistemaTeste
+
+testeAdicionarPassageiroErro :: Either String SistemaTransportes
+testeAdicionarPassageiroErro = adicionarPassageiroRota 101 (Passageiro 6 "Duplicado" "sofia@utad.pt") sistemaTeste
+testeResumoSistema :: (Int, Int, Int, Double)
+testeResumoSistema = resumoSistema sistemaTeste
+
+testeMediaGeralFeedbacks :: Double
+testeMediaGeralFeedbacks = mediaGeralFeedbacks sistemaTeste
+
+-- =========================================================================
+-- EXECUÇÃO AUTOMÁTICA DE TODOS OS TESTES
+-- =========================================================================
 correrTestes :: IO ()
 correrTestes = do
-    putStrLn "=== DEMONSTRACAO VIAJAPURE (FASE 1) ==="
-    putStrLn ("1. Rota passa por Porto? " ++ show testePassaPorPorto)
-    putStrLn ("2. Pesquisa Vila Real -> Porto: " ++ show testePesquisaVilaRealPorto)
-    putStrLn ("3. Filtrar Comboios: " ++ show testeFiltrarComboios)
-    putStrLn ("4. Rotas ate 15 EUR: " ++ show testeRotasBaratas)
-    putStrLn ("5. Total passageiros T1: " ++ show testeTotalPassageirosT1)
-    putStrLn ("6. Media feedback R1: " ++ show testeMediaFeedbackR1) 
+  putStrLn "=== DEMONSTRACAO VIAJAPURE (FASE 1) ==="
+  putStrLn $ "1. Rota passa por Porto? " ++ show testePassaPorPorto
+  putStrLn $ "2. Pesquisa Vila Real -> Porto: " ++ show testePesquisaVilaRealPorto
+  putStrLn $ "3. Filtrar Comboios: " ++ show testeFiltrarComboios
+  putStrLn $ "4. Rotas ate 15 EUR: " ++ show testeRotasBaratas
+  putStrLn $ "5. Total passageiros T1: " ++ show testeTotalPassageirosT1
+  putStrLn $ "6. Media feedback R1: " ++ show testeMediaFeedbackR1
+  putStrLn "\n=== DEMONSTRACAO VIAJAPURE (FASE 2) ==="
+  putStrLn $ "7. Rota mais barata VR -> Porto (Maybe): " ++ show testeRotaMaisBarata
+  putStrLn $ "8. Adicionar passageiro valido (Either): " ++ show testeAdicionarPassageiroOk
+  putStrLn $ "9. Adicionar email duplicado (Either): " ++ show testeAdicionarPassageiroErro
+  putStrLn $ "10. Resumo do sistema (Transp, Rotas, Pass, Receita): " ++ show testeResumoSistema
+  putStrLn $ "11. Media geral de feedbacks: " ++ show testeMediaGeralFeedbacks

@@ -41,28 +41,18 @@ filtrarRotasPorPrecoMaximo maxPreco = filtrarRotas ((<= maxPreco) . preco)
 
 -- 5. Calcular o total de passageiros numa rota e num transporte inteiro
 totalPassageirosRota :: Rota -> Int
-totalPassageirosRota r = contar (passageiros r)
-  where
-    contar []     = 0
-    contar (_:xs) = 1 + contar xs
+totalPassageirosRota = length . passageiros
 
 totalPassageirosTransporte :: Transporte -> Int
-totalPassageirosTransporte t = somarRotas (rotas t)
-  where
-    somarRotas []     = 0
-    somarRotas (r:rs) = totalPassageirosRota r + somarRotas rs
+totalPassageirosTransporte = sum . map totalPassageirosRota . rotas
 
--- 6. Calcular a média das avaliações (feedbacks) de uma rota
+-- 6. Calcular a média das avaliações (feedbacks) de uma rota usando foldl
 mediaFeedbackRota :: Rota -> Double
 mediaFeedbackRota r
   | total == 0 = 0.0
   | otherwise  = fromIntegral soma / fromIntegral total
   where
-    (soma, total) = somaEConta (feedbacks r)
-    somaEConta []     = (0, 0)
-    somaEConta (f:fs) =
-      let (s, c) = somaEConta fs
-      in (nota f + s, 1 + c) 
+    (soma, total) = foldl (\(s, c) f -> (s + nota f, c + 1)) (0, 0) (feedbacks r)
 
 
 -- =========================================================================
@@ -153,3 +143,32 @@ atualizarPrecoRota alvoId novoPreco sistema
   | novoPreco <= 0 = Left "Erro: O preco da rota deve ser superior a zero."
   | otherwise      = atualizarRotaNoSistema alvoId (\r -> Right r { preco = novoPreco }) sistema 
   
+-- =========================================================================
+-- FASE 2 - PARTE 3: Relatórios Globais e Estatísticas com Folds
+-- =========================================================================
+
+-- Total de passageiros registados em todo o sistema (usando foldr)
+totalPassageirosSistema :: SistemaTransportes -> Int
+totalPassageirosSistema = foldr ((+) . totalPassageirosTransporte) 0
+
+-- Receita total acumulada de todas as rotas do sistema (usando foldl)
+receitaTotalSistema :: SistemaTransportes -> Double
+receitaTotalSistema = foldl (\acc r -> acc + preco r * fromIntegral (totalPassageirosRota r)) 0.0 . todasAsRotas
+
+-- Média global de todas as avaliações (feedbacks) do sistema (usando foldl)
+mediaGeralFeedbacks :: SistemaTransportes -> Double
+mediaGeralFeedbacks sistema
+  | totalNotas == 0 = 0.0
+  | otherwise       = fromIntegral somaNotas / fromIntegral totalNotas
+  where
+    todosFeedbacks = concatMap feedbacks (todasAsRotas sistema)
+    (somaNotas, totalNotas) = foldl (\(s, c) f -> (s + nota f, c + 1)) (0, 0) todosFeedbacks
+
+-- Resumo estatístico completo do sistema: (Total Transportes, Total Rotas, Total Passageiros, Receita Total)
+resumoSistema :: SistemaTransportes -> (Int, Int, Int, Double)
+resumoSistema sistema =
+  ( length sistema
+  , length (todasAsRotas sistema)
+  , totalPassageirosSistema sistema
+  , receitaTotalSistema sistema
+  )
