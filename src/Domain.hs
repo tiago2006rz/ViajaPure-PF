@@ -52,7 +52,7 @@ mediaFeedbackRota r
   | total == 0 = 0.0
   | otherwise  = fromIntegral soma / fromIntegral total
   where
-    (soma, total) = foldl (\(s, c) f -> (s + nota f, c + 1)) (0, 0) (feedbacks r)
+    (soma, total) = foldl (\(s, c) f -> (s + nota f, c + 1)) (0, 0 :: Int) (feedbacks r)
 
 
 -- =========================================================================
@@ -143,6 +143,7 @@ atualizarPrecoRota alvoId novoPreco sistema
   | novoPreco <= 0 = Left "Erro: O preco da rota deve ser superior a zero."
   | otherwise      = atualizarRotaNoSistema alvoId (\r -> Right r { preco = novoPreco }) sistema 
   
+
 -- =========================================================================
 -- FASE 2 - PARTE 3: Relatórios Globais e Estatísticas com Folds
 -- =========================================================================
@@ -162,7 +163,7 @@ mediaGeralFeedbacks sistema
   | otherwise       = fromIntegral somaNotas / fromIntegral totalNotas
   where
     todosFeedbacks = concatMap feedbacks (todasAsRotas sistema)
-    (somaNotas, totalNotas) = foldl (\(s, c) f -> (s + nota f, c + 1)) (0, 0) todosFeedbacks
+    (somaNotas, totalNotas) = foldl (\(s, c) f -> (s + nota f, c + 1)) (0, 0 :: Int) todosFeedbacks
 
 -- Resumo estatístico completo do sistema: (Total Transportes, Total Rotas, Total Passageiros, Receita Total)
 resumoSistema :: SistemaTransportes -> (Int, Int, Int, Double)
