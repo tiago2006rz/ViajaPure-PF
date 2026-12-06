@@ -3,21 +3,25 @@
 Projeto semestral da unidade curricular de **Programação Funcional** (Licenciatura em Engenharia Informática — UTAD).
 
 ## Sobre o Projeto
-O **ViajaPure** é uma aplicação desenvolvida em Haskell para a gestão e planeamento de viagens em transportes públicos (autocarros e comboios). O sistema permite modelar rotas, passageiros e avaliações (*feedbacks*), oferecendo operações funcionais puras para pesquisar ligações entre cidades, filtrar transportes e tarifas, contabilizar passageiros e calcular médias de satisfação.
+
+O **ViajaPure** é uma aplicação desenvolvida em Haskell para a gestão e planeamento de viagens em transportes públicos (autocarros e comboios). O sistema permite modelar rotas, passageiros e avaliações (*feedbacks*), oferecendo operações funcionais puras para pesquisar ligações entre cidades, filtrar transportes e tarifas, atualizar registos de forma imutável e calcular estatísticas globais.
 
 ## Equipa
+
 * Sofia Gomes — `al2024157343`
 * Tiago Rodrigues — `al2024157357`
 * Pedro Martins — `al81103`
 
-## Estrutura do Projeto (Fase 1)
-* `src/Model.hs`: Definição dos tipos algébricos (`data`), sinónimos (`type`) e registos (`records`) do domínio.
-* `src/Domain.hs`: Núcleo funcional com funções puras e algoritmos recursivos de pesquisa, filtragem e cálculo.
-* `src/Testes.hs`: Conjunto de dados fictícios para demonstração e validação das funções.
+## Estrutura do Projeto (Fases 1 e 2)
+
+* `src/Model.hs` : Definição dos tipos algébricos (`data`), sinónimos (`type`) e registos (`records`) do domínio.
+* `src/Domain.hs` : Núcleo funcional com funções puras, pipelines com funções de ordem superior (`map`, `filter`, `concatMap`, `foldr`, `foldl`) e composição (`.`), pesquisas seguras com `Maybe` e atualizações validadas com `Either`.
+* `src/Testes.hs` : Conjunto de dados de exemplo e bateria automatizada de 11 testes (`correrTestes`) para validação das funcionalidades das Fases 1 e 2.
 
 ## Como Compilar e Testar
-1. Abrir o terminal na raiz do projeto.
-2. Iniciar o interpretador GHCi carregando os módulos:
+
+1. Abrir o terminal na pasta raiz do projeto (`ViajaPure-PF`).
+2. Verificar a compilação de todos os módulos sem avisos:
    ```bash
-   ghci -isrc src/Testes.hs
-   ```  
+   ghc -Wall -isrc -fno-code src/Testes.hs
+   
