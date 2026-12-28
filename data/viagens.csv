@@ -1,0 +1,4 @@
+idTransporte,nomeVeiculo,tipo,idRota,cidades,horario,preco
+1,Alfa Pendular 120,Comboio,101,Porto;Coimbra;Lisboa,08:30,24.5
+2,Rede Expressos 45,Autocarro,201,Vila Real;Porto,10:00,11.0
+3,TAP TP1922,Voo,301,Porto;Faro,14:15,69.9 
