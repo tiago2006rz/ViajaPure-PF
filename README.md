@@ -12,11 +12,15 @@ O **ViajaPure** é uma aplicação desenvolvida em Haskell para a gestão e plan
 * Tiago Rodrigues — `al2024157357`
 * Pedro Martins — `al81103`
 
-## Estrutura do Projeto (Fases 1 e 2)
+## Estrutura do Projeto (Fases 1, 2 e 3)
 
 * `src/Model.hs` : Definição dos tipos algébricos (`data`), sinónimos (`type`) e registos (`records`) do domínio.
 * `src/Domain.hs` : Núcleo funcional com funções puras, pipelines com funções de ordem superior (`map`, `filter`, `concatMap`, `foldr`, `foldl`) e composição (`.`), pesquisas seguras com `Maybe` e atualizações validadas com `Either`.
 * `src/Testes.hs` : Conjunto de dados de exemplo e bateria automatizada de 11 testes (`correrTestes`) para validação das funcionalidades das Fases 1 e 2.
+* `src/Parsing.hs` : Leitura e escrita dos ficheiros CSV.
+* `app/Main.hs` : Camada de `IO` e menu interativo CLI.
+* `data/` (`viagens.csv`, `historico.csv`, `feedbacks.csv`) : Ficheiros de dados iniciais do sistema.
+
 
 ## Como Compilar e Testar
 
@@ -24,4 +28,8 @@ O **ViajaPure** é uma aplicação desenvolvida em Haskell para a gestão e plan
 2. Verificar a compilação de todos os módulos sem avisos:
    ```bash
    ghc -Wall -isrc -fno-code src/Testes.hs
-   
+3. Compilar e executar a aplicação principal:
+   ```bash
+   ghc -Wall -isrc app/Main.hs -o viaja-pure
+   ./viaja-pure
+   ```

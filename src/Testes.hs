@@ -2,6 +2,7 @@ module Testes where
 
 import Model
 import Domain
+import Parsing ()
 
 -- Passageiros de exemplo
 p1, p2, p3, p4 :: Passageiro
@@ -86,3 +87,5 @@ correrTestes = do
   putStrLn $ "9. Adicionar email duplicado (Either): " ++ show testeAdicionarPassageiroErro
   putStrLn $ "10. Resumo do sistema (Transp, Rotas, Pass, Receita): " ++ show testeResumoSistema
   putStrLn $ "11. Media geral de feedbacks: " ++ show testeMediaGeralFeedbacks
+  putStrLn "\n=== FASE 3 ==="
+  putStrLn "12. Modulo Parsing carregado com sucesso." 
